@@ -31,6 +31,7 @@ struct Action: Codable {
     var appExpose: Bool?
     var launchpad: Bool?
     var showDesktop: Bool?
+    var moveToTrash: Bool?
 
     enum CodingKeys: String, CodingKey {
         case keyCombo = "key_combo"
@@ -39,6 +40,7 @@ struct Action: Codable {
         case appExpose = "app_expose"
         case launchpad
         case showDesktop = "show_desktop"
+        case moveToTrash = "move_to_trash"
     }
 }
 
@@ -73,9 +75,10 @@ final class ConfigManager {
     #   app_expose: true          — Trigger App Exposé
     #   launchpad: true           — Trigger Launchpad
     #   show_desktop: true        — Trigger Show Desktop
+    #   move_to_trash: true       — Move the files selected in Finder to the Trash
     #
     # Common key codes:
-    #   49 = Space, 36 = Return, 53 = Escape, 48 = Tab
+    #   49 = Space, 36 = Return, 53 = Escape, 48 = Tab, 51 = Delete (Backspace)
     #   0 = A, 1 = S, 2 = D, 3 = F, ...
     #
     # -------------------------------------------------------

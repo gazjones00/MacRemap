@@ -21,6 +21,7 @@ enum SystemActionKind: String, CaseIterable, Identifiable {
     case appExpose = "App Exposé"
     case launchpad = "Launchpad"
     case showDesktop = "Show Desktop"
+    case moveToTrash = "Move to Trash"
     var id: String { rawValue }
 }
 
@@ -131,6 +132,8 @@ struct EditableMapping: Identifiable, Equatable {
             self.actionKind = .systemAction; self.systemAction = .launchpad
         } else if mapping.action.showDesktop == true {
             self.actionKind = .systemAction; self.systemAction = .showDesktop
+        } else if mapping.action.moveToTrash == true {
+            self.actionKind = .systemAction; self.systemAction = .moveToTrash
         } else if let combo = mapping.action.keyCombo {
             self.actionKind = .keyCombo
             self.systemAction = .missionControl
@@ -174,6 +177,7 @@ struct EditableMapping: Identifiable, Equatable {
             case .appExpose: action.appExpose = true
             case .launchpad: action.launchpad = true
             case .showDesktop: action.showDesktop = true
+            case .moveToTrash: action.moveToTrash = true
             }
         case .keyCombo:
             let mods: [String]? = comboModifiers.isEmpty
@@ -402,6 +406,12 @@ struct MappingDetailView: View {
                         }
                     }
                     .onChange(of: mapping.systemAction) { _ in onChange() }
+
+                    if mapping.systemAction == .moveToTrash {
+                        Text("Applies to files selected in Finder. Elsewhere, and while editing text, the trigger works as normal.")
+                            .font(.caption)
+                            .foregroundColor(.secondary)
+                    }
 
                 case .keyCombo:
                     KeyRecorderField(label: "Key", keyCode: $mapping.comboKeyCode, onChange: onChange)

@@ -5,6 +5,10 @@ import CoreGraphics
 
 enum ActionExecutor {
 
+    /// Tags the events we post so the event tap doesn't remap its own output. Without it,
+    /// Delete → ⌘Delete would match the Delete trigger again and loop forever.
+    static let syntheticEventMarker: Int64 = 0x4D61_6352
+
     static func execute(_ action: Action) {
         guard let executionKind = action.executionKind else { return }
 
@@ -17,6 +21,8 @@ enum ActionExecutor {
             triggerLaunchpad()
         case .showDesktop:
             triggerShowDesktop()
+        case .moveToTrash:
+            triggerMoveToTrash()
         case let .keyCombo(combo):
             sendKeyCombo(combo)
         case let .shell(shell):
@@ -36,6 +42,9 @@ enum ActionExecutor {
 
         keyDown.flags = flags
         keyUp.flags = flags
+
+        keyDown.setIntegerValueField(.eventSourceUserData, value: syntheticEventMarker)
+        keyUp.setIntegerValueField(.eventSourceUserData, value: syntheticEventMarker)
 
         keyDown.post(tap: .cgSessionEventTap)
         keyUp.post(tap: .cgSessionEventTap)
@@ -59,6 +68,11 @@ enum ActionExecutor {
         // F11 key or Fn+F11 triggers Show Desktop
         // Using the CGEvent approach: key code 103 = F11
         sendKeyCombo(KeyCombo(key: 103, modifiers: []))
+    }
+
+    private static func triggerMoveToTrash() {
+        // ⌘Delete is Finder's shortcut for File > Move to Trash
+        sendKeyCombo(KeyCombo(key: 51, modifiers: ["command"]))
     }
 
     // MARK: - Shell Command

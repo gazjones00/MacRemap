@@ -6,7 +6,7 @@ A lightweight macOS menu bar app that remaps mouse buttons and keyboard keys to 
 
 - Remap mouse buttons (back, forward, middle click, etc.) to system actions or key combos
 - Remap keyboard keys with modifier support
-- Built-in system actions: Mission Control, App Expose, Launchpad, Show Desktop
+- Built-in system actions: Mission Control, App Expose, Launchpad, Show Desktop, Move to Trash
 - Simulate arbitrary key combinations
 - Run shell commands on trigger
 - Menu bar icon with enable/disable toggle
@@ -102,6 +102,7 @@ mappings:
 | `app_expose: true` | Open App Expose |
 | `launchpad: true` | Open Launchpad |
 | `show_desktop: true` | Show Desktop |
+| `move_to_trash: true` | Move the files selected in Finder to the Trash |
 | `key_combo: {key, modifiers}` | Simulate a key press |
 | `shell: "command"` | Run a shell command |
 
@@ -117,7 +118,7 @@ Use any of: `shift`, `control` / `ctrl`, `option` / `alt`, `command` / `cmd`
 | 1 | S | 36 | Return |
 | 2 | D | 53 | Escape |
 | 3 | F | 48 | Tab |
-| 12 | Q | 51 | Delete |
+| 12 | Q | 51 | Delete (Backspace) |
 | 13 | W | 123 | Left Arrow |
 | 14 | E | 124 | Right Arrow |
 | 15 | R | 125 | Down Arrow |
@@ -153,6 +154,17 @@ Use any of: `shift`, `control` / `ctrl`, `option` / `alt`, `command` / `cmd`
   action:
     shell: "open -a Safari"
 ```
+
+**Backspace moves files to the Trash, like Delete on Windows:**
+
+```yaml
+- trigger:
+    key: 51
+  action:
+    move_to_trash: true
+```
+
+This only applies to files selected in Finder. In other apps, and while you're renaming a file or typing in a search field, Backspace works as normal. The trigger's modifiers must match exactly, so Finder shortcuts such as Shift+Command+Delete (Empty Trash) keep working. Use key code 117 for the forward delete key.
 
 ## Menu Bar
 
@@ -221,6 +233,7 @@ When commits land on `main`, release-please opens a Release PR. Merging it tags 
 | `Sources/MacRemap/EventTap.swift` | CGEvent interception |
 | `Sources/MacRemap/InputMapping.swift` | Event matching and routing |
 | `Sources/MacRemap/ActionExecutor.swift` | Action execution |
+| `Sources/MacRemap/FinderFocus.swift` | Finder focus check for Move to Trash |
 | `Sources/MacRemap/LaunchAtLogin.swift` | Login item management |
 
 ## License
