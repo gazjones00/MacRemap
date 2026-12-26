@@ -69,6 +69,10 @@ final class EventTapManager {
     }
 
     func handleEvent(type: CGEventType, event: CGEvent) -> Bool {
+        guard event.getIntegerValueField(.eventSourceUserData) != ActionExecutor.syntheticEventMarker else {
+            return false
+        }
+
         switch type {
         case .otherMouseDown:
             let buttonNumber = event.getIntegerValueField(.mouseEventButtonNumber)
@@ -78,8 +82,7 @@ final class EventTapManager {
                 return false
             }
 
-            ActionExecutor.execute(action)
-            return true
+            return perform(action)
 
         case .keyDown:
             let keyCode = Int(event.getIntegerValueField(.keyboardEventKeycode))
@@ -91,12 +94,25 @@ final class EventTapManager {
                 return false
             }
 
-            ActionExecutor.execute(action)
-            return true
+            return perform(action, isRepeat: event.getIntegerValueField(.keyboardEventAutorepeat) != 0)
 
         default:
             return false
         }
+    }
+
+    /// Returns whether the action handled the event. If not, the event passes through.
+    private func perform(_ action: Action, isRepeat: Bool = false) -> Bool {
+        if case .moveToTrash = action.executionKind {
+            guard FinderFocus.isOnFiles else { return false }
+
+            // Finder can select another item after each deletion, so holding the key
+            // down must not keep trashing.
+            if isRepeat { return true }
+        }
+
+        ActionExecutor.execute(action)
+        return true
     }
 }
 

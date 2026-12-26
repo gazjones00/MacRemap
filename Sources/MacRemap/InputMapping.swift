@@ -49,6 +49,11 @@ enum InputModifier: CaseIterable, Hashable {
         let requiredModifiers = names.compactMap(InputModifier.init(name:))
         return requiredModifiers.allSatisfy { actual.contains($0.eventFlag) }
     }
+
+    static func matchesExactly(required names: [String]?, actual: CGEventFlags) -> Bool {
+        let allFlags = allCases.reduce(into: CGEventFlags()) { $0.insert($1.eventFlag) }
+        return actual.intersection(allFlags) == eventFlags(from: names)
+    }
 }
 
 extension Action {
@@ -57,6 +62,7 @@ extension Action {
         case appExpose
         case launchpad
         case showDesktop
+        case moveToTrash
         case keyCombo(KeyCombo)
         case shell(String)
     }
@@ -76,6 +82,10 @@ extension Action {
 
         if showDesktop == true {
             return .showDesktop
+        }
+
+        if moveToTrash == true {
+            return .moveToTrash
         }
 
         if let keyCombo {
@@ -104,6 +114,13 @@ private struct KeyboardMapping {
 
     func matches(keyCode: Int, flags: CGEventFlags) -> Bool {
         guard self.keyCode == keyCode else { return false }
+
+        // Finder has its own shortcuts on Delete plus modifiers, such as ⇧⌘Delete
+        // (Empty Trash), so a plain Delete trigger must not capture those.
+        if case .moveToTrash = action.executionKind {
+            return InputModifier.matchesExactly(required: requiredModifiers, actual: flags)
+        }
+
         return InputModifier.matches(required: requiredModifiers, actual: flags)
     }
 }
