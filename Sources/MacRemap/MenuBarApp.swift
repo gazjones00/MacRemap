@@ -44,6 +44,7 @@ final class MenuBarController: NSObject {
 
         menu.addItem(NSMenuItem.separator())
 
+        menu.addItem(makeMenuItem(title: "Check for Updates...", action: #selector(checkForUpdates)))
         menu.addItem(makeMenuItem(title: "Quit MacRemap", action: #selector(quitApp), keyEquivalent: "q"))
 
         self.statusItem.menu = menu
@@ -83,6 +84,10 @@ final class MenuBarController: NSObject {
     @objc private func toggleLaunchAtLogin() {
         LaunchAtLoginManager.toggle()
         buildMenu()
+    }
+
+    @objc private func checkForUpdates() {
+        UpdateChecker.checkAndPresentResult()
     }
 
     @objc private func quitApp() {

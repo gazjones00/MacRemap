@@ -31,9 +31,15 @@ cp "$BIN_PATH" "$MACOS_DIR/$APP_NAME"
 cp "$INFO_PLIST_SOURCE" "$CONTENTS_DIR/Info.plist"
 chmod +x "$MACOS_DIR/$APP_NAME"
 
-# Inject version from git tag if available
+# Inject version from git tag if available, otherwise the last release, so that
+# local builds don't always look outdated to Check for Updates
 if git describe --tags --exact-match HEAD >/dev/null 2>&1; then
     VERSION=$(git describe --tags --exact-match HEAD | sed 's/^v//')
+else
+    VERSION=$(sed -n 's/.*"\.": *"\([^"]*\)".*/\1/p' .release-please-manifest.json)
+fi
+
+if [[ -n "$VERSION" ]]; then
     /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString $VERSION" "$CONTENTS_DIR/Info.plist"
     echo "Set version to $VERSION"
 fi
