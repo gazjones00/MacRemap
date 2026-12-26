@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.0](https://github.com/gazjones00/MacRemap/compare/v1.1.0...v1.2.0) (2026-12-26)
+
+
+### Features
+
+* add Check for Updates menu item ([#6](https://github.com/gazjones00/MacRemap/issues/6)) ([5157401](https://github.com/gazjones00/MacRemap/commit/5157401566578af8cfd2655b17ccb3eaaa55c35c))
+
 ## [1.1.0](https://github.com/gazjones00/MacRemap/compare/v1.0.1...v1.1.0) (2026-12-26)
 
 
