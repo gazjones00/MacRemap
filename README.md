@@ -11,6 +11,7 @@ A lightweight macOS menu bar app that remaps mouse buttons and keyboard keys to 
 - Run shell commands on trigger
 - Menu bar icon with enable/disable toggle
 - Launch at login support
+- Check for updates from the menu bar
 - YAML config file — edit with any text editor
 
 ## Installation
@@ -176,7 +177,10 @@ Click the mouse icon in the menu bar to:
 - Open config file in your default editor
 - Reveal config in Finder
 - Toggle launch at login
+- Check for updates
 - Quit
+
+**Check for Updates** compares your version with the latest GitHub release and offers to open the download page. MacRemap only contacts GitHub when you click it. To update, quit MacRemap and replace the app in `/Applications` with the new version.
 
 ## Accessibility Permission
 
@@ -235,6 +239,7 @@ When commits land on `main`, release-please opens a Release PR. Merging it tags 
 | `Sources/MacRemap/ActionExecutor.swift` | Action execution |
 | `Sources/MacRemap/FinderFocus.swift` | Finder focus check for Move to Trash |
 | `Sources/MacRemap/LaunchAtLogin.swift` | Login item management |
+| `Sources/MacRemap/UpdateChecker.swift` | Update check against GitHub Releases |
 
 ## License
 
