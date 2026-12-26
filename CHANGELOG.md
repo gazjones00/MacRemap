@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0](https://github.com/gazjones00/MacRemap/compare/v1.0.1...v1.1.0) (2026-12-26)
+
+
+### Features
+
+* add Move to Trash action ([#4](https://github.com/gazjones00/MacRemap/issues/4)) ([66ee0c5](https://github.com/gazjones00/MacRemap/commit/66ee0c541e9428bf78b33d275351d3610dd490df))
+
 ## [1.0.1](https://github.com/gazjones00/MacRemap/compare/v1.0.0...v1.0.1) (2026-04-07)
 
 
